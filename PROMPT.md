@@ -1,7 +1,5 @@
 # FPHL Core
 
-Maintain this Arabic-language Django website for an academic program in forensic phonetics and linguistics. The landing app serves study information, research, events, and application information. It contains the site's content models, views, and templates. The fphlcore package holds Django settings and routing.
+Maintain the Arabic-first forensic phonetics and linguistics program website. Django serves right-to-left templates for the homepage, admissions, research, program subjects, team, and events. Staff manage content through Django Admin. landing/models.py owns the existing SQLite schema and admissions fields. Keep legacy content migrations compatible.
 
-Use requirements.txt and manage.py for local development. Dockerfile, docker-compose.yml, nginx/, and deploy/prod.py capture the archived deployment layout. Verify URL rendering and right-to-left layouts with local settings and sample content.
-
-Set PUBLIC_CONTACT_EMAIL in the runtime environment to a public-facing mailbox. The footer hides the email link when the setting is empty.
+Use the shared editorial layout and CSS. Keep content factual and use empty states when staff records are unavailable. Display the address from PUBLIC_CONTACT_EMAIL only if configured. Sanitize rich content through landing/templatetags/editorial.py. Test route rendering, admissions dates, research downloads, and RTL on mobile.

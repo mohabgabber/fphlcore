@@ -1,13 +1,16 @@
 from django.urls import path
+from django.views.generic import TemplateView
 
-from .views import *
+from . import views
+
 urlpatterns = [
-    path('', Land.as_view(), name="land"),
-    path('about/', About.as_view(), name="about"),
-    path('apply/', Apply.as_view(), name="apply"),
-    path('research/', ResearchView.as_view(), name="research"),
-    path('subjects/', Study.as_view(), name="study"),
-    path('events/', Events.as_view(), name="events"),
-    path('event-detail/<str:id>', EventDetail.as_view(), name="event-detail"),
-    path('research/<str:pk>/', ResearchDetail.as_view(), name="research-detail"),
+    path("", views.Land.as_view(), name="land"),
+    path("en/", TemplateView.as_view(template_name="landing/english.html"), name="english"),
+    path("about/", views.About.as_view(), name="about"),
+    path("apply/", views.Apply.as_view(), name="apply"),
+    path("research/", views.ResearchView.as_view(), name="research"),
+    path("subjects/", views.Study.as_view(), name="study"),
+    path("events/", views.Events.as_view(), name="events"),
+    path("event-detail/<uuid:id>", views.EventDetail.as_view(), name="event-detail"),
+    path("research/<uuid:pk>/", views.ResearchDetail.as_view(), name="research-detail"),
 ]

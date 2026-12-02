@@ -1,0 +1,29 @@
+{% extends "landing/base.html" %}
+{% block language %}lang="en" dir="ltr"{% endblock %}
+{% block skip_label %}Skip to content{% endblock %}
+{% block title %}Program overview{% endblock %}
+{% block navigation %}
+  <a class="brand" href="{% url 'english' %}"><strong>FPHL</strong><span>Forensic Phonetics<br>and Linguistics</span></a>
+  <nav aria-label="Main navigation"><a href="{% url 'study' %}">Curriculum</a><a href="{% url 'research' %}">Research</a><a href="{% url 'events' %}">Events</a></nav>
+  <a class="button brass" href="{% url 'apply' %}">How to apply</a>
+{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>Forensic Phonetics and Linguistics</h1><p class="lead">An academic program in the study of speech, language, and audio evidence in legal contexts.</p></header>
+<div class="content-grid">
+  <article class="prose">
+    <h2>What the program covers</h2>
+    <p>The program brings together phonetics and linguistics to study speech recordings, language use, and the interpretation of audio evidence.</p>
+    <h2>Explore the program</h2>
+    <ul>
+      <li><a href="{% url 'study' %}">Curriculum by year and term (Arabic)</a></li>
+      <li><a href="{% url 'research' %}">Research abstracts and publications (Arabic)</a></li>
+      <li><a href="{% url 'events' %}">Program events (Arabic)</a></li>
+    </ul>
+  </article>
+  <aside class="side-note"><h2>Admissions</h2><p>See the current notice for announced dates, requirements, and application instructions.</p><a class="button" href="{% url 'apply' %}">Admissions notice (Arabic)</a></aside>
+</div>
+{% endblock %}
+{% block footer %}
+<div><strong>FPHL</strong><p>Forensic Phonetics and Linguistics</p></div>
+<div><a href="{% url 'land' %}" lang="ar">العربية</a>{% if public_contact_email %}<a href="mailto:{{ public_contact_email }}">{{ public_contact_email }}</a>{% endif %}</div>
+{% endblock %}

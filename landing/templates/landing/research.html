@@ -1,23 +1,16 @@
 {% extends "landing/base.html" %}
-
+{% load editorial %}
+{% block title %}الأبحاث{% endblock %}
 {% block content %}
-<div class="container-xxl py-5">
-    <div class="container">
-        <div class="row g-5 text-end">
-            {% for r in research %}
-            <div class="col-md-4">
-                <div class="card">
-                    <img src="{{r.image.url}}" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">{{r.name}}</h5>
-                        <p class="card-text">{{r.description|safe}}</p>
-                        <p class="card-text"><a href="{% url 'research-detail' r.id %}" class="btn btn-primary">تفاصيل
-                                البحث</a></p>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</div>
-{% endblock content %}
+<header class="page-heading"><h1>الأبحاث</h1><p class="lead">منشورات البرنامج في الصوتيات واللغويات القضائية.</p></header>
+<section class="narrow" aria-label="المنشورات">
+{% for work in research %}
+<article class="listing">
+  {% if work.publish_date %}<time datetime="{{ work.publish_date|date:'Y-m-d' }}">{{ work.publish_date|date:"j F Y" }}</time>{% endif %}
+  <h2><a href="{% url 'research-detail' work.pk %}">{{ work.name }}</a></h2>
+  <p>{{ work.description|excerpt|truncatewords:30 }}</p>
+  <a class="text-link" href="{% url 'research-detail' work.pk %}">قراءة الملخص</a>
+</article>
+{% empty %}<p class="muted">ستظهر الأبحاث هنا عند نشرها.</p>{% endfor %}
+</section>
+{% endblock %}

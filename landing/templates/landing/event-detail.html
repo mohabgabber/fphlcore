@@ -1,19 +1,10 @@
 {% extends "landing/base.html" %}
-
-{% block title %}فعاليات{% endblock title %}
-
+{% load editorial %}
+{% block title %}{{ event.name }}{% endblock %}
 {% block content %}
-<div class="container-xxl">
-    <div class="container">
-        <div class="row align-items-center text-end">
-            <img class="img-fluid mx-auto mb-3 w-75" src="{{event.img.url}}" />
-            <h3>{{event.name}}</h3>
-            <p class="fs-4">
-                {{event.description|safe}}
-                <br>
-                <a class="btn btn-primary mx-auto w-50" href="{{event.link}}" target="_blank">المزيد عن الفعالية</a>
-            </p>
-        </div>
-    </div>
-</div>
-{% endblock content %}
+<div class="narrow"><a class="text-link back" href="{% url 'events' %}">جميع الفعاليات</a>
+<header class="page-heading"><time datetime="{{ event.date|date:'Y-m-d' }}">{{ event.date|date:"j F Y" }}</time><h1>{{ event.name }}</h1></header>
+{% if event.img %}<img class="article-image" src="{{ event.img.url }}" alt="">{% endif %}
+<div class="prose">{{ event.description|linebreaks }}</div>
+{% with url=event.link|external_url %}{% if url %}<a class="button" href="{{ url }}">تفاصيل التسجيل</a>{% endif %}{% endwith %}</div>
+{% endblock %}

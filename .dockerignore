@@ -1,7 +1,8 @@
-.git/
-env/
-__pycache__/
-migrations/
-*.sqlite3
-.vscode/
+.git
+.venv
 .env
+__pycache__
+*.pyc
+db.sqlite3
+media
+staticroot

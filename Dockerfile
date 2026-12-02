@@ -1,22 +1,13 @@
-FROM python:3.12.4-alpine3.20
-LABEL maintainer="Mohab Gabber"
-############################
-ENV PYTHONUNBUFFERED=1
-############################
-RUN mkdir -p /app/fphlcore/
-WORKDIR /app/fphlcore
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
 COPY requirements.txt ./
-RUN pip install -r requirements.txt
-############################
-COPY . .
-RUN adduser --disabled-password runner
-RUN chown -R runner:runner /app/fphlcore
-USER runner
-############################
-RUN python manage.py makemigrations landing
-RUN python manage.py migrate --no-input
-RUN python manage.py collectstatic --no-input
-############################
+RUN pip install --no-cache-dir -r requirements.txt \
+    && useradd --create-home --uid 10001 app \
+    && install -d -o app -g app /app/data /app/staticroot
+COPY --chown=app:app . .
+USER app
+ENV FPHL_DB_PATH=/app/data/db.sqlite3 MEDIA_ROOT=/app/data/media
+RUN DJANGO_DEBUG=1 python manage.py collectstatic --noinput
 EXPOSE 8000
-############################
 CMD ["gunicorn", "-c", "deploy/prod.py"]
