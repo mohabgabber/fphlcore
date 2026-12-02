@@ -1,0 +1,27 @@
+{% extends "learning/layout.html" %}
+{% block title %}{% if saved_list %}Saved articles{% else %}Articles{% endif %}{% endblock %}
+{% block main %}
+<header class="page-heading">
+  <h1>{% if saved_list %}Saved articles{% else %}Articles{% endif %}</h1>
+</header>
+{% if not saved_list %}
+<form class="search-form" method="get" role="search">
+  <label for="article-query">Search articles</label>
+  <input type="search" id="article-query" name="q" dir="auto" maxlength="120" value="{{ query }}">
+  <button class="button" type="submit">Search</button>
+  {% if query %}<a href="{% url 'learning:articles' %}">Clear search</a>{% endif %}
+</form>
+{% endif %}
+<div class="narrow">
+  {% for article in page %}
+  <article class="listing">
+    <p class="muted">{{ article.topic }}</p>
+    <h2 dir="auto"><a href="{% url 'learning:article' article.pk %}">{{ article.title }}</a></h2>
+    <p dir="auto">{{ article.summary }}</p>
+  </article>
+  {% empty %}
+  <p>{% if saved_list %}You haven’t saved any articles yet.{% elif query %}No articles matched your search.{% else %}No articles have been published yet.{% endif %}</p>
+  {% endfor %}
+  {% include "learning/pagination.html" %}
+</div>
+{% endblock %}

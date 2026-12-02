@@ -1,0 +1,23 @@
+{% extends "learning/layout.html" %}
+{% load editorial %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'learning:articles' %}">All articles</a>
+<header class="page-heading">
+  <p class="muted">{{ article.topic }}</p>
+  <h1 dir="auto">{{ article.title }}</h1>
+  <p class="lead" dir="auto">{{ article.summary }}</p>
+</header>
+<div class="content-grid">
+  <article class="prose" dir="auto">{{ article.body|article_html }}</article>
+  <aside class="side-note">
+    <form method="post" action="{% url 'learning:bookmark' article.pk %}">
+      {% csrf_token %}
+      <button class="button" type="submit" name="action" value="{% if saved %}remove{% else %}add{% endif %}">
+        {% if saved %}Remove from saved{% else %}Save article{% endif %}
+      </button>
+    </form>
+    {% for quiz in quizzes %}<a class="text-link" href="{% url 'learning:quiz' quiz.pk %}"><bdi>{{ quiz.title }}</bdi></a>{% endfor %}
+  </aside>
+</div>
+{% endblock %}

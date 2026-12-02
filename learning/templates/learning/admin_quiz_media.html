@@ -1,0 +1,9 @@
+{% if widget.is_initial %}
+  <p>{{ widget.initial_text }}: {{ widget.value.name }}</p>
+  {% if not widget.required %}
+    <label for="{{ widget.checkbox_id }}">{{ widget.clear_checkbox_label }}</label>
+    <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.disabled %} disabled{% endif %}>
+  {% endif %}
+  <p>{{ widget.input_text }}:</p>
+{% endif %}
+{% include "django/forms/widgets/input.html" %}

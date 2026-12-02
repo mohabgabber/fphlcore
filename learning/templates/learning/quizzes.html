@@ -1,0 +1,15 @@
+{% extends "learning/layout.html" %}
+{% block title %}Quizzes{% endblock %}
+{% block main %}
+<header class="page-heading"><h1>Quizzes</h1></header>
+<div class="narrow">
+  {% for quiz in page %}
+  <article class="listing">
+    <h2 dir="auto"><a href="{% url 'learning:quiz' quiz.pk %}">{{ quiz.title }}</a></h2>
+    {% if quiz.description %}<p dir="auto">{{ quiz.description }}</p>{% endif %}
+    {% if quiz.article %}<a href="{% url 'learning:article' quiz.article_id %}"><bdi>{{ quiz.article.title }}</bdi></a>{% endif %}
+  </article>
+  {% empty %}<p>No quizzes are available yet.</p>{% endfor %}
+  {% include "learning/pagination.html" %}
+</div>
+{% endblock %}

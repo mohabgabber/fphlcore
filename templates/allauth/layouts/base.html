@@ -1,0 +1,23 @@
+{% extends "learning/layout.html" %}
+{% block title %}{% block head_title %}Account{% endblock %}{% endblock %}
+{% block head %}{% block extra_head %}{% endblock %}{% endblock %}
+{% block main %}
+<div class="account-shell{% if not user.is_authenticated %} account-shell-guest{% endif %}">
+  {% if user.is_authenticated %}
+  {% with route=request.resolver_match.url_name %}
+  <aside class="account-menu">
+    <h2>Account settings</h2>
+    <nav aria-label="Account settings">
+      <a href="{% url 'account_email' %}"{% if route == 'account_email' %} aria-current="page"{% endif %}>Email addresses</a>
+      <a href="{% url 'account_change_password' %}"{% if route == 'account_change_password' or route == 'account_set_password' %} aria-current="location"{% endif %}>Password</a>
+      <a href="{% url 'mfa_index' %}"{% if route|slice:':4' == 'mfa_' %} aria-current="location"{% endif %}>Two-factor authentication</a>
+    </nav>
+  </aside>
+  {% endwith %}
+  {% endif %}
+  <section class="account-panel">
+    {% block content %}{% endblock %}
+  </section>
+</div>
+{% endblock %}
+{% block body_end %}{% block extra_body %}{% endblock %}{% endblock %}

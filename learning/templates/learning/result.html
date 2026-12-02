@@ -1,0 +1,24 @@
+{% extends "learning/layout.html" %}
+{% block title %}Quiz result{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'learning:attempts' %}">Your results</a>
+<header class="page-heading">
+  <h1 dir="auto">{{ attempt.quiz.title }}</h1>
+  <p class="lead">{% if attempt.passed %}You passed{% else %}You did not pass{% endif %}</p>
+  <p>Score <bdi>{{ attempt.correct }}/{{ attempt.question_count }} ({{ attempt.percent }}%)</bdi>
+    {% if attempt.xp_awarded %}· XP {{ attempt.xp_awarded }}{% endif %}</p>
+</header>
+{% if review %}
+<section class="narrow" aria-labelledby="review-heading">
+  <h2 id="review-heading">Answer review</h2>
+  {% for item in review %}
+  <article class="listing">
+    <h3 dir="auto">{{ item.prompt }}</h3>
+    <p>Your answer <bdi>{{ item.selected }}</bdi> · {% if item.correct %}Correct{% else %}Incorrect{% endif %}</p>
+    {% if not item.correct %}<p>Correct answer <bdi>{{ item.answer }}</bdi></p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% if can_retake %}<a class="button" href="{% url 'learning:quiz' attempt.quiz_id %}">Retake quiz</a>{% endif %}
+{% endblock %}

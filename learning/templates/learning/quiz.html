@@ -1,0 +1,34 @@
+{% extends "learning/layout.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'learning:quizzes' %}">All quizzes</a>
+<header class="page-heading">
+  <h1 dir="auto">{{ quiz.title }}</h1>
+  {% if quiz.description %}<p class="lead" dir="auto">{{ quiz.description }}</p>{% endif %}
+  {% if not quiz.allow_retake %}<p>This quiz allows one attempt.</p>{% endif %}
+</header>
+<form method="post" class="narrow quiz-form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {{ form.submission_id.errors }}
+  {{ form.submission_id }}
+  {% for question, field in form.question_fields %}
+  <fieldset>
+    <legend dir="auto">{{ forloop.counter }}. {{ question.prompt }}</legend>
+    {% if question.media_type %}
+      {% url 'learning:question-media' quiz.pk question.pk as media_url %}
+      {% if question.media_type == "audio/mpeg" %}
+      <audio controls preload="none" src="{{ media_url }}"><a href="{{ media_url }}">Audio file</a></audio>
+      {% elif question.media_type == "video/mp4" %}
+      <video controls preload="none" src="{{ media_url }}"><a href="{{ media_url }}">Video file</a></video>
+      {% else %}
+      <img class="question-image" src="{{ media_url }}" alt="Image for this question">
+      {% endif %}
+    {% endif %}
+    {{ field.errors }}
+    {{ field }}
+  </fieldset>
+  {% endfor %}
+  <button class="button" type="submit">Submit answers</button>
+</form>
+{% endblock %}

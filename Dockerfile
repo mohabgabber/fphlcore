@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && install -d -o app -g app /app/data /app/staticroot
 COPY --chown=app:app . .
 USER app
-ENV FPHL_DB_PATH=/app/data/db.sqlite3 MEDIA_ROOT=/app/data/media
+ENV FPHL_DB_PATH=/app/data/db.sqlite3 MEDIA_ROOT=/app/data/media PRIVATE_MEDIA_ROOT=/app/data/private-media
 RUN DJANGO_DEBUG=1 python manage.py collectstatic --noinput
 EXPOSE 8000
-CMD ["gunicorn", "-c", "deploy/prod.py"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn -c deploy/prod.py"]

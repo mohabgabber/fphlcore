@@ -27,6 +27,7 @@
 <footer class="wrap footer">{% block footer %}
   <div><strong dir="ltr" lang="en">FPHL</strong><p>برنامج الصوتيات واللغويات القضائية</p></div>
   <div><a href="{% url 'about' %}">فريق البرنامج</a><a href="{% url 'english' %}" lang="en">English overview</a>{% if public_contact_email %}<a href="mailto:{{ public_contact_email }}"><bdi>{{ public_contact_email }}</bdi></a>{% endif %}</div>
-{% endblock %}</footer>
+{% endblock %}{% include 'project_credit.html' %}
+</footer>
 </body>
 </html>

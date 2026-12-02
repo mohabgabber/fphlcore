@@ -1,0 +1,15 @@
+{% extends "learning/layout.html" %}
+{% block title %}Your results{% endblock %}
+{% block main %}
+<header class="page-heading"><h1>Your results</h1></header>
+<ul class="index-list narrow">
+  {% for attempt in page %}
+  <li>
+    <a href="{% url 'learning:result' attempt.pk %}">
+      <bdi>{{ attempt.quiz.title }}</bdi><span><bdi>{{ attempt.percent }}%</bdi> · {{ attempt.submitted_at|date:"j F Y" }}</span>
+    </a>
+  </li>
+  {% empty %}<li>Your completed quizzes will appear here.</li>{% endfor %}
+</ul>
+{% include "learning/pagination.html" %}
+{% endblock %}

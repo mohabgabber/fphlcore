@@ -1,0 +1,27 @@
+{% extends "learning/layout.html" %}
+{% block main %}
+<header class="page-heading dashboard-heading">
+  <h1>Learning dashboard</h1>
+  <p class="lead">Explore articles and quizzes in forensic phonetics and linguistics.</p>
+</header>
+<div class="paired dashboard-cards">
+  <section>
+    <h2>Recent articles</h2>
+    <ul class="index-list">
+      {% for article in articles %}
+      <li><a href="{% url 'learning:article' article.pk %}"><bdi>{{ article.title }}</bdi><span>{{ article.topic }}</span></a></li>
+      {% empty %}<li>No articles have been published yet.</li>{% endfor %}
+    </ul>
+    <a class="text-link" href="{% url 'learning:articles' %}">Browse articles</a>
+  </section>
+  <section>
+    <h2>Available quizzes</h2>
+    <ul class="index-list">
+      {% for quiz in quizzes %}
+      <li><a href="{% url 'learning:quiz' quiz.pk %}"><bdi>{{ quiz.title }}</bdi></a></li>
+      {% empty %}<li>No quizzes are available yet.</li>{% endfor %}
+    </ul>
+    <a class="text-link" href="{% url 'learning:quizzes' %}">Browse quizzes</a>
+  </section>
+</div>
+{% endblock %}

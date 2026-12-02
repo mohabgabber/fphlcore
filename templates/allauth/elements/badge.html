@@ -1,0 +1,3 @@
+{% load allauth %}
+<strong class="auth-badge{% if 'verified' in attrs.tags %} auth-badge-verified{% elif 'warning' in attrs.tags %} auth-badge-warning{% endif %}"
+        {% if attrs.title %}title="{{ attrs.title }}"{% endif %}>{% slot %}{% endslot %}</strong>

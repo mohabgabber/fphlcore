@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Learning dashboard{% endblock %} | FPHL</title>
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+  <link rel="stylesheet" href="{% static 'css/editorial.css' %}">
+  <link rel="stylesheet" href="{% static 'learning/dashboard.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="learning">
+<a class="skip" href="#main">Skip to content</a>
+<header class="learning-header">
+<div class="wrap masthead">
+  <a class="brand" href="{% url 'learning:home' %}"><strong>FPHL</strong><span>Learning</span></a>
+  {% with route=request.resolver_match.url_name %}
+  {% if user.is_authenticated %}
+  <nav class="learning-nav" aria-label="Learning">
+    <a href="{% url 'learning:articles' %}"{% if route == 'articles' or route == 'article' %} aria-current="location"{% endif %}>Articles</a>
+    <a href="{% url 'learning:quizzes' %}"{% if route == 'quizzes' or route == 'quiz' %} aria-current="location"{% endif %}>Quizzes</a>
+    <a href="{% url 'learning:bookmarks' %}"{% if route == 'bookmarks' %} aria-current="page"{% endif %}>Saved</a>
+    <a href="{% url 'learning:attempts' %}"{% if route == 'attempts' or route == 'result' %} aria-current="location"{% endif %}>Results</a>
+    <a href="{% url 'learning:leaderboard' %}"{% if route == 'leaderboard' %} aria-current="page"{% endif %}>Leaderboard</a>
+  </nav>
+  <a class="account-link" href="{% url 'account_email' %}"{% if request.resolver_match.namespace != 'learning' %} aria-current="location"{% endif %}>My account</a>
+  {% else %}
+  <nav class="learning-nav" aria-label="Account">
+    <a href="{% url 'account_login' %}"{% if route == 'account_login' %} aria-current="page"{% endif %}>Sign in</a>
+    <a href="{% url 'account_signup' %}"{% if route == 'account_signup' %} aria-current="page"{% endif %}>Create account</a>
+  </nav>
+  {% endif %}
+  {% endwith %}
+</div>
+</header>
+<main id="main" class="wrap">
+  {% if messages %}
+  <ul class="notices" aria-live="polite">
+    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% block main %}{% endblock %}
+</main>
+<footer class="wrap footer">
+  <a href="{% url 'land' %}">Program website</a>
+  {% if user.is_authenticated %}
+  <form action="{% url 'account_logout' %}" method="post">
+    {% csrf_token %}
+    <button class="text-link" type="submit">Sign out</button>
+  </form>
+  {% endif %}
+{% include 'project_credit.html' %}
+</footer>
+{% block body_end %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "learning/layout.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block main %}
+<header class="page-heading"><h1>Leaderboard</h1></header>
+{% if ranked %}
+<ol class="ranking narrow">
+  {% for learner in ranked %}
+  <li><div><bdi>{{ learner.username }}</bdi><strong>{{ learner.xp }}</strong></div></li>
+  {% endfor %}
+</ol>
+{% else %}<p>The leaderboard will appear once a learner earns points.</p>{% endif %}
+{% endblock %}

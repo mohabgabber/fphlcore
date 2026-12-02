@@ -2,6 +2,7 @@
 /.env
 /db.sqlite3
 /media/
+/private-media/
 /staticroot/
 __pycache__/
 *.py[cod]
